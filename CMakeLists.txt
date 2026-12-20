@@ -1,9 +1,13 @@
-﻿# CMakeList.txt : Top-level CMake project file, do global configuration
-# and include sub-projects here.
-#
-cmake_minimum_required (VERSION 3.21)
+﻿cmake_minimum_required (VERSION 3.21)
 
 project ("Canvas App" LANGUAGES C CXX)
+
+# 1. Pack the C++ runtime statically into your executable (fixes ucrtbased.dll)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+# 2. Build SDL3 and SDL3_ttf statically into the .exe (no extra DLLs to ship)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(SDLTTF_VENDORED ON CACHE BOOL "" FORCE)
 
 include(FetchContent)
 
@@ -20,7 +24,6 @@ FetchContent_Declare(
 ) 
 
 FetchContent_MakeAvailable(SDL3)
-
 FetchContent_MakeAvailable(SDL3_ttf)
 
 # Enable Hot Reload for MSVC compilers if supported.
